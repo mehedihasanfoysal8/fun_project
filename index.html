@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Calculator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel form-panel">
+        <div class="title-block">
+          <p class="eyebrow">Local product list</p>
+          <h1>Product Calculator</h1>
+        </div>
+
+        <form id="productForm" autocomplete="off">
+          <input type="hidden" id="editId" />
+
+          <label for="productName">
+            Product name
+            <input id="productName" type="text" placeholder="Example: Rice" required />
+          </label>
+
+          <div class="field-grid">
+            <label for="quantity">
+              Quantity
+              <input id="quantity" type="number" min="0" step="0.01" placeholder="Optional" />
+            </label>
+
+            <label for="price">
+              Price
+              <input id="price" type="number" min="0" step="0.01" placeholder="0.00" required />
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="primary-btn" type="submit" id="submitBtn">Add Product</button>
+            <button class="ghost-btn" type="button" id="cancelBtn" hidden>Cancel Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel table-panel">
+        <div class="table-header">
+          <div>
+            <p class="eyebrow">Saved in browser</p>
+            <h2>Product Table</h2>
+            <p class="product-count">Total products: <strong id="productCount">0</strong></p>
+          </div>
+          <div class="grand-total">
+            <span>Grand Total</span>
+            <strong id="grandTotal">0.00</strong>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="serial-col">No.</th>
+                <th>Name</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th>Total</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="productTable"></tbody>
+          </table>
+
+          <p class="empty-state" id="emptyState">No product added yet.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
