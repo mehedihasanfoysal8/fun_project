@@ -144,6 +144,11 @@ button {
   background: #1d4ed8;
 }
 
+.export-btn {
+  width: auto;
+  white-space: nowrap;
+}
+
 .ghost-btn {
   color: #1f2937;
   background: #e5e7eb;
