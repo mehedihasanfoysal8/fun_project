@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Products</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app products-page">
+      <section class="panel table-panel full-table-panel">
+        <div class="table-header search products-toolbar">
+          <div>
+            <p class="eyebrow">Saved in browser</p>
+            <div>
+              <h1>All Products</h1>
+              <a href="index.html" class="">Go to Calculator</a>
+            </div>
+            <p class="product-count">
+              Total products: <strong id="productCount">0</strong>
+            </p>
+          </div>
+          <label class="search-control" for="productSearch">
+            Search product
+            <input
+              id="productSearch"
+              type="search"
+              placeholder="Search by name"
+            />
+          </label>
+          <div class="toolbar-actions">
+            <label class="page-size-control" for="pageSize">
+              Show
+              <select id="pageSize">
+                <option value="10" selected>10</option>
+                <option value="20">20</option>
+                <option value="30">30</option>
+                <option value="40">40</option>
+                <option value="100">100</option>
+              </select>
+            </label>
+
+            <div class="grand-total">
+              <span>Grand Total</span>
+              <strong id="grandTotal">0.00</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap products-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="serial-col">No.</th>
+                <th>Name</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="productTable"></tbody>
+          </table>
+
+          <p class="empty-state" id="emptyState">No product added yet.</p>
+        </div>
+
+        <div class="pagination-bar" id="paginationBar" hidden>
+          <p id="pageInfo">Showing 0-0 of 0</p>
+          <div class="pagination-controls">
+            <button class="ghost-btn page-btn" type="button" id="prevPage">
+              Previous
+            </button>
+            <div id="pageButtons" class="page-buttons"></div>
+            <button class="ghost-btn page-btn" type="button" id="nextPage">
+              Next
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="products.js"></script>
+  </body>
+</html>

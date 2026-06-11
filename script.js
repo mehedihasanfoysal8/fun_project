@@ -11,6 +11,7 @@ const tableBody = document.getElementById("productTable");
 const emptyState = document.getElementById("emptyState");
 const grandTotal = document.getElementById("grandTotal");
 const productCount = document.getElementById("productCount");
+const searchInput = document.getElementById("productSearch");
 
 let products = getStoredProducts();
 
@@ -32,10 +33,23 @@ function getProductTotal(product) {
   return quantity > 0 ? quantity * product.price : product.price;
 }
 
+function getFilteredProducts() {
+  const searchValue = searchInput.value.trim().toLowerCase();
+
+  if (!searchValue) {
+    return products;
+  }
+
+  return products.filter((product) =>
+    product.name.toLowerCase().includes(searchValue)
+  );
+}
+
 function renderProducts() {
   tableBody.innerHTML = "";
+  const visibleProducts = getFilteredProducts();
 
-  products.forEach((product, index) => {
+  visibleProducts.forEach((product, index) => {
     const row = document.createElement("tr");
     const total = getProductTotal(product);
     const serialCell = document.createElement("td");
@@ -78,10 +92,10 @@ function renderProducts() {
     tableBody.appendChild(row);
   });
 
-  const sum = products.reduce((total, product) => total + getProductTotal(product), 0);
+  const sum = visibleProducts.reduce((total, product) => total + getProductTotal(product), 0);
   grandTotal.textContent = formatMoney(sum);
-  productCount.textContent = products.length;
-  emptyState.hidden = products.length > 0;
+  productCount.textContent = visibleProducts.length;
+  emptyState.hidden = visibleProducts.length > 0;
 }
 
 function resetForm() {
@@ -157,5 +171,6 @@ tableBody.addEventListener("click", (event) => {
 });
 
 cancelBtn.addEventListener("click", resetForm);
+searchInput.addEventListener("input", renderProducts);
 
 renderProducts();
